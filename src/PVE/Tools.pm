@@ -68,6 +68,7 @@ our @EXPORT_OK = qw(
     O_TMPFILE
     AT_EMPTY_PATH
     AT_FDCWD
+    AT_REMOVEDIR
     RENAME_NOREPLACE
     RENAME_EXCHANGE
     RENAME_WHITEOUT
@@ -118,6 +119,7 @@ use constant {
 use constant {
     AT_EMPTY_PATH => 0x1000,
     AT_FDCWD => -100,
+    AT_REMOVEDIR => 0x200,
 };
 
 # from <linux/fs.h>
@@ -1207,6 +1209,11 @@ sub openat2($$$;$$) {
 sub mkdirat($$$) {
     my ($dirfd, $name, $mode) = @_;
     return syscall(PVE::Syscall::mkdirat, int($dirfd), $name, int($mode)) == 0;
+}
+
+sub unlinkat($$$) {
+    my ($dirfd, $path, $flags) = @_;
+    return syscall(PVE::Syscall::unlinkat, int($dirfd), $path, int($flags)) == 0;
 }
 
 sub mknodat($$$$) {

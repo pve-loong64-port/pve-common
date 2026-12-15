@@ -16,6 +16,7 @@ BEGIN {
         fsync => &SYS_fsync,
         openat => &SYS_openat,
         openat2 => &SYS_openat2,
+        unlinkat => &SYS_unlinkat,
         close => &SYS_close,
         mkdirat => &SYS_mkdirat,
         mknodat => &SYS_mknodat,
